@@ -109,3 +109,52 @@
         #toast {
             transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
         }
+
+        /* Namamasko Modal Transitions */
+        #qr-modal {
+            transition: opacity 0.32s ease, visibility 0.32s ease;
+        }
+        #qr-modal .modal-panel {
+            transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease;
+        }
+        #qr-modal.hidden-modal {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        #qr-modal.hidden-modal .modal-panel {
+            transform: scale(0.93) translateY(16px);
+            opacity: 0;
+        }
+
+        /* Gold Sparkle Confetti Particles */
+        .confetti-piece {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            border-radius: 2px;
+            pointer-events: none;
+            z-index: 90;
+            animation: confetti-fall 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes confetti-fall {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) rotate(0deg) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(0.4);
+            }
+        }
+
+        /* Active Payment Tab */
+        .pay-tab {
+            transition: all 0.25s ease;
+        }
+        .pay-tab.active {
+            background-color: #D4AF72;
+            color: #091411;
+            border-color: #D4AF72;
+            font-weight: 600;
+        }

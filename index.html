@@ -135,19 +135,19 @@
                                 As 2026 winds down, I just wanted to pause for a quiet moment and say thank you. Between busy schedules, unexpected detours, and everything in between, you've made this year brighter, lighter, and so much more meaningful.
                             </p>
                             <p>
-                                Thank you for the spontaneous catch-ups, the late-night conversations, the inside jokes that never get old, and the quiet comfort of knowing good people are always in your corner.
-                            </p>
-                            <p>
-                                May this Christmas bring you real rest, warm meals shared with the people you love, and a gentle sense of pride for everything you made it through this year. Here's to stepping into 2027 with full hearts and even better stories to tell.
-                            </p>
-                        </div>
-
-                        <div class="mt-8 pt-6 border-t border-ivory/10 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                        <div class="mt-8 pt-6 border-t border-ivory/10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                             <div>
                                 <p class="text-ivory/60 text-xs uppercase tracking-widest">With love &amp; cheers,</p>
                                 <p class="font-serif text-2xl sm:text-3xl text-champagne mt-1 italic">Ahron</p>
                             </div>
-                            <span class="text-xs text-ivory/45 font-light">Silang, Cavite · Dec 2026</span>
+                            <div class="flex flex-col sm:items-end gap-2">
+                                <button id="reopen-qr-btn" type="button"
+                                    class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-champagne/30 bg-champagne/10 text-champagne text-xs hover:bg-champagne/20 transition-colors cursor-pointer">
+                                    <span>🎄</span>
+                                    <span>Send Aguinaldo (Namamasko Po)</span>
+                                </button>
+                                <span class="text-xs text-ivory/45 font-light">Silang, Cavite · Dec 2026</span>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -328,8 +328,111 @@
 
     <!-- Subtle Toast Notification -->
     <div id="toast" role="status" aria-live="polite"
-        class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full glass-card border-champagne/40 text-ivory text-sm font-light shadow-2xl opacity-0 pointer-events-none translate-y-3">
+        class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] px-5 py-2.5 rounded-full glass-card border-champagne/40 text-ivory text-sm font-light shadow-2xl opacity-0 pointer-events-none translate-y-3 whitespace-nowrap">
         Link copied — ready to share with friends!
+    </div>
+
+    <!-- Playful "Namamasko Po!" QR Code Pop-up Modal -->
+    <div id="qr-modal" class="hidden-modal fixed inset-0 z-[80] flex items-center justify-center p-4 bg-evergreenDeep/80 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="qr-modal-title">
+        <div class="modal-panel glass-card relative w-full max-w-md rounded-3xl p-6 sm:p-8 bg-gradient-to-b from-[#132922]/95 to-[#0B1914]/95 border border-champagne/35 shadow-2xl max-h-[92vh] overflow-y-auto">
+            <!-- Close Button (X) -->
+            <button id="qr-modal-close" type="button" aria-label="Close modal"
+                class="absolute top-4 right-4 w-8 h-8 rounded-full border border-ivory/15 text-ivory/60 hover:text-champagne hover:border-champagne/40 flex items-center justify-center transition-colors cursor-pointer">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 6L6 18M6 6l12 12"/>
+                </svg>
+            </button>
+
+            <!-- Badge & Humorous Header -->
+            <div class="text-center mb-5">
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-champagne/15 border border-champagne/30 text-champagne text-[11px] uppercase tracking-[0.18em] mb-3">
+                    <span>🎄 Friendly Toll Fee</span>
+                </div>
+                <h3 id="qr-modal-title" class="font-serif text-2xl sm:text-3xl text-ivory font-normal">
+                    Namamasko Po! 😄
+                </h3>
+                <p class="text-ivory/75 text-xs sm:text-sm font-light leading-relaxed mt-2">
+                    Before I unlock your heartfelt holiday letter... baka naman may konting aguinaldo d'yan? Kahit pang-kape, pang-McFlurry, o moral support lang!
+                </p>
+            </div>
+
+            <!-- Interactive Payment Tab Switcher -->
+            <div class="grid grid-cols-4 gap-1.5 mb-4" role="tablist" aria-label="Payment methods">
+                <button type="button" class="pay-tab active py-1.5 px-2 rounded-full border border-champagne/25 text-ivory/80 text-xs cursor-pointer" data-method="gcash">GCash</button>
+                <button type="button" class="pay-tab py-1.5 px-2 rounded-full border border-champagne/25 text-ivory/80 text-xs cursor-pointer" data-method="maya">Maya</button>
+                <button type="button" class="pay-tab py-1.5 px-2 rounded-full border border-champagne/25 text-ivory/80 text-xs cursor-pointer" data-method="gotyme">GoTyme</button>
+                <button type="button" class="pay-tab py-1.5 px-2 rounded-full border border-champagne/25 text-ivory/80 text-xs cursor-pointer" data-method="bpi">BPI</button>
+            </div>
+
+            <!-- Crisp White QR Card Frame -->
+            <div class="bg-[#FAF6F0] rounded-2xl p-4 sm:p-5 text-center shadow-inner mb-4">
+                <p id="qr-method-label" class="text-[#0E1F1A] font-semibold text-sm tracking-wide mb-0.5">GCash InstaPay</p>
+                <p id="qr-method-sub" class="text-[#0E1F1A]/60 text-[11px] mb-3">Scan to send aguinaldo via GCash</p>
+
+                <!--
+                    REPLACE WITH YOUR REAL QR CODE IMAGE:
+                    Simply swap the SVG below with:
+                    <img src="your-qr-code.png" alt="My QR Code" class="w-44 h-44 mx-auto rounded-lg object-contain">
+                -->
+                <div id="qr-preview-container" class="w-44 h-44 mx-auto bg-white rounded-xl p-2 border border-[#0E1F1A]/10 flex items-center justify-center overflow-hidden shadow-sm">
+                    <svg id="qr-placeholder-svg" class="w-full h-full text-[#0E1F1A]" viewBox="0 0 120 120" fill="currentColor" aria-label="Placeholder QR Code">
+                        <!-- Top-left finder -->
+                        <rect x="6" y="6" width="32" height="32" rx="4" fill="none" stroke="currentColor" stroke-width="6"/>
+                        <rect x="15" y="15" width="14" height="14" rx="2"/>
+                        <!-- Top-right finder -->
+                        <rect x="82" y="6" width="32" height="32" rx="4" fill="none" stroke="currentColor" stroke-width="6"/>
+                        <rect x="91" y="15" width="14" height="14" rx="2"/>
+                        <!-- Bottom-left finder -->
+                        <rect x="6" y="82" width="32" height="32" rx="4" fill="none" stroke="currentColor" stroke-width="6"/>
+                        <rect x="15" y="91" width="14" height="14" rx="2"/>
+                        <!-- Decorative QR modules -->
+                        <rect x="48" y="8" width="6" height="6"/><rect x="60" y="8" width="6" height="6"/><rect x="54" y="18" width="6" height="6"/>
+                        <rect x="66" y="20" width="6" height="6"/><rect x="48" y="30" width="12" height="6"/><rect x="66" y="34" width="6" height="6"/>
+                        <rect x="8" y="48" width="6" height="12"/><rect x="20" y="48" width="6" height="6"/><rect x="32" y="52" width="6" height="10"/>
+                        <rect x="48" y="48" width="24" height="24" rx="4" fill="#D4AF72"/>
+                        <path d="M60 52L62.2 57.8L68 60L62.2 62.2L60 68L57.8 62.2L52 60L57.8 57.8L60 52Z" fill="#0E1F1A"/>
+                        <rect x="82" y="48" width="6" height="6"/><rect x="94" y="48" width="14" height="6"/><rect x="82" y="60" width="12" height="6"/>
+                        <rect x="102" y="60" width="6" height="12"/><rect x="88" y="72" width="6" height="6"/><rect x="108" y="78" width="6" height="6"/>
+                        <rect x="48" y="82" width="6" height="6"/><rect x="60" y="82" width="12" height="6"/><rect x="54" y="94" width="6" height="6"/>
+                        <rect x="66" y="94" width="12" height="6"/><rect x="84" y="88" width="6" height="12"/><rect x="96" y="88" width="12" height="6"/>
+                        <rect x="48" y="106" width="12" height="6"/><rect x="70" y="106" width="6" height="6"/><rect x="96" y="102" width="16" height="10"/>
+                    </svg>
+                    <img id="qr-uploaded-img" src="" alt="Uploaded QR Code Preview" class="hidden w-full h-full object-contain rounded-lg">
+                </div>
+
+                <!-- Copyable Account Name & Number -->
+                <div class="mt-3.5 pt-3 border-t border-[#0E1F1A]/10 flex items-center justify-between gap-2 text-left">
+                    <div class="min-w-0">
+                        <p id="qr-account-name" class="text-[#0E1F1A] font-medium text-xs truncate">Ahron C.</p>
+                        <p id="qr-account-number" class="text-[#0E1F1A]/75 font-mono text-xs tracking-wide truncate">0917 000 0000</p>
+                    </div>
+                    <button id="copy-account-btn" type="button"
+                        class="shrink-0 px-3 py-1.5 rounded-full bg-[#0E1F1A] text-[#F9F5EE] text-[11px] font-medium hover:bg-[#1B382F] transition-colors cursor-pointer">
+                        Copy
+                    </button>
+                </div>
+
+                <!-- Discreet Local QR Preview Uploader -->
+                <div class="mt-2.5 text-center">
+                    <label for="qr-file-input" class="text-[10px] text-[#0E1F1A]/50 hover:text-[#0E1F1A] underline underline-offset-2 cursor-pointer transition-colors">
+                        Upload your own QR to preview
+                    </label>
+                    <input id="qr-file-input" type="file" accept="image/*" class="hidden">
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col gap-2.5">
+                <button id="qr-sent-btn" type="button"
+                    class="w-full py-3.5 px-5 rounded-full bg-champagne text-evergreenDeep font-semibold text-sm tracking-wide hover:bg-champagneSoft transition-all duration-300 shadow-lg shadow-champagne/20 cursor-pointer">
+                    Sent na! (Trust system 😉)
+                </button>
+                <button id="qr-pass-btn" type="button"
+                    class="w-full py-2.5 px-5 rounded-full border border-ivory/15 text-ivory/75 hover:text-ivory hover:border-ivory/35 text-xs font-light transition-colors cursor-pointer">
+                    Pass muna, letter na lang 😅
+                </button>
+            </div>
+        </div>
     </div>
 
     <script src="script.js"></script>
