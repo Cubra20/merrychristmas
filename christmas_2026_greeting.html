@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merry Christmas 2026 — From Ahron</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display (Serif) & Plus Jakarta Sans (Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        evergreen: '#0E1F1A',
+                        evergreenDeep: '#091411',
+                        ivory: '#F9F5EE',
+                        champagne: '#D4AF72',
+                        champagneSoft: '#E5CA9B',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base Theme & Radial Warm Ambient Glows */
+        body {
+            background-color: #0E1F1A;
+            color: #F9F5EE;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 18% 12%, rgba(212, 175, 114, 0.10) 0%, transparent 42%),
+                radial-gradient(circle at 82% 38%, rgba(249, 245, 238, 0.05) 0%, transparent 45%),
+                radial-gradient(circle at 50% 85%, rgba(212, 175, 114, 0.08) 0%, transparent 50%);
+            background-attachment: fixed;
+        }
+
+        /* Frosted Glass Surface */
+        .glass-card {
+            background: rgba(249, 245, 238, 0.035);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(212, 175, 114, 0.22);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(212, 175, 114, 0.42);
+        }
+
+        /* Fluid Editorial Typography */
+        .hero-title {
+            font-size: clamp(2.6rem, 7vw, 5.25rem);
+            line-height: 1.08;
+            letter-spacing: -0.02em;
+        }
+
+        .section-title {
+            font-size: clamp(1.9rem, 4.2vw, 3rem);
+            line-height: 1.15;
+        }
+
+        /* Snowfall Canvas Layer */
+        #snow-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Interactive Letter Envelope Reveal */
+        .envelope-content {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transform: translateY(-8px);
+            transition: max-height 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                        opacity 0.65s ease,
+                        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .envelope-wrapper.open .envelope-content {
+            max-height: 900px;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .envelope-wrapper.open .wax-seal {
+            transform: scale(0.92) rotate(-6deg);
+            opacity: 0.85;
+        }
+
+        /* 3D Flip Cards for "Three Little Gifts" */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+
+        .flip-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+            transform-style: preserve-3d;
+        }
+
+        .gift-card.flipped .flip-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-front, .flip-back {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+
+        .flip-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Wish Quote Fade Transition */
+        .wish-text {
+            transition: opacity 0.38s ease, transform 0.38s ease;
+        }
+
+        .wish-fade-out {
+            opacity: 0;
+            transform: translateY(6px);
+        }
+
+        /* Toast Notification */
+        #toast {
+            transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-champagne/30 selection:text-ivory">
+
+    <!-- Background Snowfall Canvas -->
+    <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+    <!-- 1. Minimal Floating Header -->
+    <header class="fixed top-4 left-0 right-0 z-50 px-4 flex justify-center">
+        <nav class="glass-card rounded-full px-4 py-2.5 sm:px-6 flex items-center gap-4 sm:gap-7 max-w-full shadow-2xl">
+            <a href="#top" class="font-serif text-base sm:text-lg tracking-wide text-champagne whitespace-nowrap flex items-center gap-2">
+                <svg class="w-4 h-4 text-champagne shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/>
+                </svg>
+                <span>Christmas 2026</span>
+            </a>
+
+            <div class="hidden sm:flex items-center gap-5 text-sm text-ivory/80 font-light">
+                <a href="#message" class="hover:text-champagne transition-colors py-1">Message</a>
+                <a href="#gifts" class="hover:text-champagne transition-colors py-1">Gifts</a>
+                <a href="#memories" class="hover:text-champagne transition-colors py-1">Memories</a>
+                <a href="#wishes" class="hover:text-champagne transition-colors py-1">Wishes</a>
+            </div>
+
+            <!-- Subtle Snow Toggle Button -->
+            <button id="snow-toggle" type="button" aria-label="Toggle snowfall animation"
+                class="ml-auto flex items-center gap-1.5 text-xs font-medium tracking-wide uppercase px-3 py-1.5 rounded-full border border-champagne/30 text-champagne hover:bg-champagne/15 transition-colors cursor-pointer whitespace-nowrap">
+                <span id="snow-dot" class="w-1.5 h-1.5 rounded-full bg-champagne"></span>
+                <span id="snow-label">Snow On</span>
+            </button>
+        </nav>
+    </header>
+
+    <main id="top" class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 pt-32 pb-20 sm:pt-40">
+
+        <!-- 2. Editorial Hero Section -->
+        <section class="min-h-[72vh] flex flex-col items-center justify-center text-center px-2">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-champagne/35 bg-champagne/10 text-champagne text-xs uppercase tracking-[0.2em] mb-7">
+                <span>December 2026</span>
+            </div>
+
+            <h1 class="hero-title font-serif text-ivory font-normal max-w-4xl mb-6">
+                Merry Christmas,<br>
+                <span class="italic text-champagneSoft">Friends!</span>
+            </h1>
+
+            <p class="text-ivory/75 text-base sm:text-lg md:text-xl font-light max-w-xl leading-relaxed mb-10">
+                Wishing you a slow, warm holiday filled with good food, unhurried mornings, and the kind of laughter that stays with you well into the new year.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center gap-4 mb-12">
+                <button id="open-card-cta" type="button"
+                    class="px-8 py-4 rounded-full bg-champagne text-evergreenDeep font-medium text-sm tracking-wide hover:bg-champagneSoft transition-all duration-300 shadow-lg shadow-champagne/15 hover:shadow-champagne/25 hover:-translate-y-0.5 cursor-pointer">
+                    Open Your Card
+                </button>
+                <a href="#wishes"
+                    class="px-7 py-4 rounded-full border border-ivory/20 text-ivory/90 text-sm font-light hover:border-champagne/50 hover:text-champagne transition-colors">
+                    Draw a 2027 Wish
+                </a>
+            </div>
+
+            <!-- Live Festive Countdown / Status Line -->
+            <div id="festive-status" class="glass-card rounded-full px-5 py-2.5 text-xs sm:text-sm text-ivory/80 font-light tracking-wide inline-flex items-center gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-champagne animate-pulse"></span>
+                <span id="countdown-text">Loading holiday countdown…</span>
+            </div>
+        </section>
+
+        <!-- 3. Interactive Greeting Card / Letter -->
+        <section id="message" class="py-20 sm:py-28 max-w-3xl mx-auto">
+            <div class="text-center mb-10">
+                <p class="text-champagne text-xs uppercase tracking-[0.22em] mb-3">A Note For You</p>
+                <h2 class="section-title font-serif text-ivory font-normal">From My Heart to Yours</h2>
+            </div>
+
+            <div id="envelope-wrapper" class="envelope-wrapper glass-card rounded-3xl overflow-hidden transition-all duration-500">
+                <!-- Clickable Envelope Flap Header -->
+                <button id="envelope-trigger" type="button" aria-expanded="false"
+                    class="w-full p-7 sm:p-10 text-left flex flex-col sm:flex-row items-center justify-between gap-6 hover:bg-ivory/[0.02] transition-colors cursor-pointer">
+                    <div class="flex items-center gap-5 text-center sm:text-left">
+                        <div class="wax-seal w-14 h-14 rounded-full bg-gradient-to-br from-champagne to-[#9E7B42] text-evergreenDeep flex items-center justify-center shadow-lg shrink-0 transition-all duration-500">
+                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                                <path d="M4 6h16v12H4z" rx="2"/>
+                                <path d="M4 7l8 6 8-6"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-serif text-xl sm:text-2xl text-ivory">Holiday Letter · 2026</h3>
+                            <p id="envelope-hint" class="text-sm text-champagne/85 font-light mt-1">Tap to open your greeting card</p>
+                        </div>
+                    </div>
+
+                    <span id="envelope-badge" class="px-4 py-1.5 rounded-full border border-champagne/30 text-champagne text-xs uppercase tracking-wider shrink-0">
+                        Open
+                    </span>
+                </button>
+
+                <!-- Revealed Heartfelt Letter -->
+                <div class="envelope-content">
+                    <div class="px-7 pb-10 pt-2 sm:px-12 sm:pb-12 border-t border-champagne/15">
+                        <div class="font-serif italic text-champagneSoft text-lg mb-5">Dearest friends,</div>
+                        <div class="space-y-4 text-ivory/85 font-light text-base sm:text-[17px] leading-relaxed">
+                            <p>
+                                As 2026 winds down, I just wanted to pause for a quiet moment and say thank you. Between busy schedules, unexpected detours, and everything in between, you've made this year brighter, lighter, and so much more meaningful.
+                            </p>
+                            <p>
+                                Thank you for the spontaneous catch-ups, the late-night conversations, the inside jokes that never get old, and the quiet comfort of knowing good people are always in your corner.
+                            </p>
+                            <p>
+                                May this Christmas bring you real rest, warm meals shared with the people you love, and a gentle sense of pride for everything you made it through this year. Here's to stepping into 2027 with full hearts and even better stories to tell.
+                            </p>
+                        </div>
+
+                        <div class="mt-8 pt-6 border-t border-ivory/10 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                            <div>
+                                <p class="text-ivory/60 text-xs uppercase tracking-widest">With love &amp; cheers,</p>
+                                <p class="font-serif text-2xl sm:text-3xl text-champagne mt-1 italic">Ahron</p>
+                            </div>
+                            <span class="text-xs text-ivory/45 font-light">Silang, Cavite · Dec 2026</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. "Three Little Gifts" Interactive Reveal -->
+        <section id="gifts" class="py-16 sm:py-24">
+            <div class="text-center mb-12">
+                <p class="text-champagne text-xs uppercase tracking-[0.22em] mb-3">Interactive Keepsakes</p>
+                <h2 class="section-title font-serif text-ivory font-normal">Three Little Gifts</h2>
+                <p class="text-ivory/65 font-light text-sm sm:text-base mt-3 max-w-md mx-auto">
+                    Tap each card to unwrap a virtual wish picked out for you this season.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Gift 1 -->
+                <div class="gift-card perspective-1000 h-72 cursor-pointer" role="button" tabindex="0" aria-label="Unwrap Gift 1: Peace and Rest">
+                    <div class="flip-inner">
+                        <div class="flip-front glass-card rounded-3xl p-8 flex flex-col items-center justify-center text-center">
+                            <span class="text-xs uppercase tracking-[0.2em] text-champagne/80 mb-5">Gift 01</span>
+                            <div class="w-12 h-12 rounded-2xl border border-champagne/30 bg-champagne/10 flex items-center justify-center text-champagne mb-5">
+                                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+                                </svg>
+                            </div>
+                            <h3 class="font-serif text-2xl text-ivory">Tap to Unwrap</h3>
+                            <p class="text-ivory/50 text-xs mt-2 font-light">A quiet blessing for your holidays</p>
+                        </div>
+                        <div class="flip-back glass-card rounded-3xl p-8 flex flex-col items-center justify-center text-center bg-gradient-to-br from-[#162E26] to-[#0E1F1A]">
+                            <span class="text-xs uppercase tracking-[0.2em] text-champagne mb-3">Peace &amp; Rest</span>
+                            <h3 class="font-serif text-2xl text-ivory mb-3">Slow Mornings</h3>
+                            <p class="text-ivory/80 text-sm font-light leading-relaxed">
+                                Wishing you unhurried mornings, guilt-free rest, and a calm mind to reset before the new year begins.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gift 2 -->
+                <div class="gift-card perspective-1000 h-72 cursor-pointer" role="button" tabindex="0" aria-label="Unwrap Gift 2: More Laughs Together">
+                    <div class="flip-inner">
+                        <div class="flip-front glass-card rounded-3xl p-8 flex flex-col items-center justify-center text-center">
+                            <span class="text-xs uppercase tracking-[0.2em] text-champagne/80 mb-5">Gift 02</span>
+                            <div class="w-12 h-12 rounded-2xl border border-champagne/30 bg-champagne/10 flex items-center justify-center text-champagne mb-5">
+                                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M12 3l2.2 6.8H21l-5.5 4 2.1 6.7L12 16.4l-5.6 4.1 2.1-6.7L3 9.8h6.8L12 3z"/>
+                                </svg>
+                            </div>
+                            <h3 class="font-serif text-2xl text-ivory">Tap to Unwrap</h3>
+                            <p class="text-ivory/50 text-xs mt-2 font-light">Something to look forward to</p>
+                        </div>
+                        <div class="flip-back glass-card rounded-3xl p-8 flex flex-col items-center justify-center text-center bg-gradient-to-br from-[#162E26] to-[#0E1F1A]">
+                            <span class="text-xs uppercase tracking-[0.2em] text-champagne mb-3">Good Company</span>
+                            <h3 class="font-serif text-2xl text-ivory mb-3">More Laughs Together</h3>
+                            <p class="text-ivory/80 text-sm font-light leading-relaxed">
+                                Here's to more spontaneous coffee runs, longer dinners, road trips, and memories we'll laugh about for years.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gift 3 -->
+                <div class="gift-card perspective-1000 h-72 cursor-pointer" role="button" tabindex="0" aria-label="Unwrap Gift 3: Bold Moves in 2027">
+                    <div class="flip-inner">
+                        <div class="flip-front glass-card rounded-3xl p-8 flex flex-col items-center justify-center text-center">
+                            <span class="text-xs uppercase tracking-[0.2em] text-champagne/80 mb-5">Gift 03</span>
+                            <div class="w-12 h-12 rounded-2xl border border-champagne/30 bg-champagne/10 flex items-center justify-center text-champagne mb-5">
+                                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+                                </svg>
+                            </div>
+                            <h3 class="font-serif text-2xl text-ivory">Tap to Unwrap</h3>
+                            <p class="text-ivory/50 text-xs mt-2 font-light">A spark for the year ahead</p>
+                        </div>
+                        <div class="flip-back glass-card rounded-3xl p-8 flex flex-col items-center justify-center text-center bg-gradient-to-br from-[#162E26] to-[#0E1F1A]">
+                            <span class="text-xs uppercase tracking-[0.2em] text-champagne mb-3">New Chapter</span>
+                            <h3 class="font-serif text-2xl text-ivory mb-3">Bold Moves in 2027</h3>
+                            <p class="text-ivory/80 text-sm font-light leading-relaxed">
+                                May every risk you take lead to growth, every dream find its timing, and every hard day pass softly.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Year-End Highlights / Gratitude Bento Grid -->
+        <section id="memories" class="py-16 sm:py-24">
+            <div class="text-center mb-12">
+                <p class="text-champagne text-xs uppercase tracking-[0.22em] mb-3">2026 In Review</p>
+                <h2 class="section-title font-serif text-ivory font-normal">Little Moments, Big Gratitude</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-6 gap-5">
+                <article class="glass-card rounded-3xl p-7 sm:p-8 md:col-span-4 flex flex-col justify-between">
+                    <span class="text-champagne text-xs uppercase tracking-[0.18em]">01 · Shared Stories</span>
+                    <div class="mt-8">
+                        <h3 class="font-serif text-2xl sm:text-3xl text-ivory mb-2">Late-Night Laughs</h3>
+                        <p class="text-ivory/75 font-light text-sm sm:text-base leading-relaxed max-w-lg">
+                            From random voice notes to conversations that lasted way past midnight—thank you for making even the most ordinary weeks feel worth remembering.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="glass-card rounded-3xl p-7 sm:p-8 md:col-span-2 flex flex-col justify-between">
+                    <span class="text-champagne text-xs uppercase tracking-[0.18em]">02 · Spontaneous</span>
+                    <div class="mt-8">
+                        <h3 class="font-serif text-2xl text-ivory mb-2">Unplanned Hangouts</h3>
+                        <p class="text-ivory/75 font-light text-sm leading-relaxed">
+                            "Tara, quick catch-up?" somehow always turned into the best hours of the month.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="glass-card rounded-3xl p-7 sm:p-8 md:col-span-2 flex flex-col justify-between">
+                    <span class="text-champagne text-xs uppercase tracking-[0.18em]">03 · Steadiness</span>
+                    <div class="mt-8">
+                        <h3 class="font-serif text-2xl text-ivory mb-2">Showing Up</h3>
+                        <p class="text-ivory/75 font-light text-sm leading-relaxed">
+                            Grateful for friends who check in without needing a reason and celebrate every small win.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="glass-card rounded-3xl p-7 sm:p-8 md:col-span-4 flex flex-col justify-between">
+                    <span class="text-champagne text-xs uppercase tracking-[0.18em]">04 · Looking Ahead</span>
+                    <div class="mt-8">
+                        <h3 class="font-serif text-2xl sm:text-3xl text-ivory mb-2">Ready for 2027</h3>
+                        <p class="text-ivory/75 font-light text-sm sm:text-base leading-relaxed max-w-lg">
+                            New goals, new places to explore, and the same great people to share them with. I can't wait to see what the next chapter brings for all of us.
+                        </p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 6. Interactive "Draw a Holiday Wish" Generator -->
+        <section id="wishes" class="py-16 sm:py-24 max-w-3xl mx-auto">
+            <div class="glass-card rounded-[2rem] p-8 sm:p-14 text-center relative overflow-hidden">
+                <p class="text-champagne text-xs uppercase tracking-[0.22em] mb-4">Take One With You</p>
+                <h2 class="section-title font-serif text-ivory font-normal mb-8">Draw a Holiday Wish</h2>
+
+                <div class="min-h-[120px] flex items-center justify-center mb-8 px-2">
+                    <p id="wish-display" class="wish-text font-serif italic text-xl sm:text-2xl md:text-[26px] text-champagneSoft leading-snug max-w-xl">
+                        “May your days be light, your coffee always warm, and your heart quietly proud of how far you've come.”
+                    </p>
+                </div>
+
+                <button id="draw-wish-btn" type="button"
+                    class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-champagne text-evergreenDeep font-medium text-sm tracking-wide hover:bg-champagneSoft transition-all duration-300 shadow-lg shadow-champagne/15 hover:-translate-y-0.5 cursor-pointer">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/>
+                    </svg>
+                    <span>Draw Another Wish</span>
+                </button>
+                <p class="text-xs text-ivory/45 mt-4 font-light">Screenshot your favorite to keep for 2027.</p>
+            </div>
+        </section>
+
+        <!-- 7. Clean Refined Footer -->
+        <footer class="pt-12 pb-6 text-center border-t border-champagne/15">
+            <p class="font-serif text-lg sm:text-xl text-ivory/90 mb-5">
+                Wishing you warmth, joy, and a bright 2027 — <span class="text-champagne italic">Ahron</span>
+            </p>
+            <button id="copy-link-btn" type="button"
+                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-champagne/30 text-champagne text-xs uppercase tracking-[0.15em] hover:bg-champagne/15 transition-colors cursor-pointer">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="9" y="9" width="13" height="13" rx="2"/>
+                    <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+                </svg>
+                <span>Copy Share Link</span>
+            </button>
+            <p class="text-[11px] text-ivory/35 mt-8 font-light">Christmas 2026 · Made with gratitude for good friends</p>
+        </footer>
+    </main>
+
+    <!-- Subtle Toast Notification -->
+    <div id="toast" role="status" aria-live="polite"
+        class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full glass-card border-champagne/40 text-ivory text-sm font-light shadow-2xl opacity-0 pointer-events-none translate-y-3">
+        Link copied — ready to share with friends!
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. Gentle HTML5 Canvas Snowfall Animation
+        // ==========================================
+        const canvas = document.getElementById('snow-canvas');
+        const ctx = canvas.getContext('2d');
+        const snowToggleBtn = document.getElementById('snow-toggle');
+        const snowLabel = document.getElementById('snow-label');
+        const snowDot = document.getElementById('snow-dot');
+
+        let snowEnabled = true;
+        let animationFrameId = null;
+        let snowflakes = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        function createSnowflakes() {
+            const count = Math.min(75, Math.floor(window.innerWidth / 18));
+            snowflakes = Array.from({ length: count }, () => ({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                radius: Math.random() * 2.2 + 0.7,
+                speedY: Math.random() * 0.65 + 0.25,
+                speedX: Math.random() * 0.35 - 0.175,
+                opacity: Math.random() * 0.45 + 0.15
+            }));
+        }
+
+        function drawSnow() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            if (!snowEnabled) return;
+
+            for (const flake of snowflakes) {
+                ctx.beginPath();
+                ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(249, 245, 238, ${flake.opacity})`;
+                ctx.fill();
+
+                flake.y += flake.speedY;
+                flake.x += flake.speedX;
+
+                if (flake.y > canvas.height) {
+                    flake.y = -5;
+                    flake.x = Math.random() * canvas.width;
+                }
+                if (flake.x > canvas.width) flake.x = 0;
+                if (flake.x < 0) flake.x = canvas.width;
+            }
+            animationFrameId = requestAnimationFrame(drawSnow);
+        }
+
+        snowToggleBtn.addEventListener('click', () => {
+            snowEnabled = !snowEnabled;
+            snowLabel.textContent = snowEnabled ? 'Snow On' : 'Snow Off';
+            snowDot.classList.toggle('bg-champagne', snowEnabled);
+            snowDot.classList.toggle('bg-ivory/30', !snowEnabled);
+
+            if (snowEnabled) {
+                drawSnow();
+            } else {
+                cancelAnimationFrame(animationFrameId);
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+            }
+        });
+
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+            createSnowflakes();
+        });
+
+        // ==========================================
+        // 2. Live Countdown to Christmas 2026 / NY 2027
+        // ==========================================
+        const countdownText = document.getElementById('countdown-text');
+
+        function updateFestiveStatus() {
+            const now = new Date();
+            const christmas2026 = new Date('2026-12-25T00:00:00');
+            const newYear2027 = new Date('2027-01-01T00:00:00');
+
+            if (now < christmas2026) {
+                const diff = christmas2026 - now;
+                const hours = Math.floor(diff / (1000 * 60 * 60));
+                const mins = Math.floor((diff / (1000 * 60)) % 60);
+                const secs = Math.floor((diff / 1000) % 60);
+                countdownText.textContent = `${hours}h ${mins}m ${secs}s until Christmas Day 2026`;
+            } else if (now < newYear2027) {
+                const diff = newYear2027 - now;
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                countdownText.textContent = `Merry Christmas! ${days}d ${hours}h until New Year 2027`;
+            } else {
+                countdownText.textContent = `Happy New Year 2027! Wishing you the very best.`;
+            }
+        }
+
+        // ==========================================
+        // 3. Interactive Greeting Card / Envelope
+        // ==========================================
+        const envelopeWrapper = document.getElementById('envelope-wrapper');
+        const envelopeTrigger = document.getElementById('envelope-trigger');
+        const envelopeHint = document.getElementById('envelope-hint');
+        const envelopeBadge = document.getElementById('envelope-badge');
+        const openCardCta = document.getElementById('open-card-cta');
+
+        function toggleEnvelope(forceOpen = null) {
+            const isOpen = forceOpen !== null ? forceOpen : !envelopeWrapper.classList.contains('open');
+            envelopeWrapper.classList.toggle('open', isOpen);
+            envelopeTrigger.setAttribute('aria-expanded', String(isOpen));
+            envelopeHint.textContent = isOpen ? 'Tap to fold card' : 'Tap to open your greeting card';
+            envelopeBadge.textContent = isOpen ? 'Close' : 'Open';
+        }
+
+        envelopeTrigger.addEventListener('click', () => toggleEnvelope());
+
+        openCardCta.addEventListener('click', () => {
+            document.getElementById('message').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            setTimeout(() => toggleEnvelope(true), 350);
+        });
+
+        // ==========================================
+        // 4. "Three Little Gifts" Flip Cards
+        // ==========================================
+        document.querySelectorAll('.gift-card').forEach(card => {
+            const flip = () => card.classList.toggle('flipped');
+            card.addEventListener('click', flip);
+            card.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    flip();
+                }
+            });
+        });
+
+        // ==========================================
+        // 5. "Draw a Holiday Wish" Generator
+        // ==========================================
+        const wishes = [
+            "“May your days be light, your coffee always warm, and your heart quietly proud of how far you've come.”",
+            "“In 2027, may you find the courage to chase what excites you and the peace to let go of what doesn't.”",
+            "“Here's to healthy bodies, calm minds, full tables, and friends who feel like home.”",
+            "“May every small step you take next year quietly lead to your biggest breakthroughs.”",
+            "“Wishing you an abundance of slow Sundays, unexpected good news, and genuine belly laughs.”",
+            "“May the warmth of this season stay with you long after the lights are packed away.”"
+        ];
+
+        const wishDisplay = document.getElementById('wish-display');
+        const drawWishBtn = document.getElementById('draw-wish-btn');
+        let currentWishIndex = 0;
+
+        drawWishBtn.addEventListener('click', () => {
+            let nextIndex;
+            do {
+                nextIndex = Math.floor(Math.random() * wishes.length);
+            } while (nextIndex === currentWishIndex);
+            currentWishIndex = nextIndex;
+
+            wishDisplay.classList.add('wish-fade-out');
+            setTimeout(() => {
+                wishDisplay.textContent = wishes[currentWishIndex];
+                wishDisplay.classList.remove('wish-fade-out');
+            }, 340);
+        });
+
+        // ==========================================
+        // 6. Copy Share Link + Toast Notification
+        // ==========================================
+        const copyLinkBtn = document.getElementById('copy-link-btn');
+        const toast = document.getElementById('toast');
+        let toastTimer = null;
+
+        function showToast(message) {
+            toast.textContent = message;
+            toast.classList.remove('opacity-0', 'translate-y-3', 'pointer-events-none');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none');
+            }, 2800);
+        }
+
+        copyLinkBtn.addEventListener('click', () => {
+            const tempInput = document.createElement('input');
+            tempInput.value = window.location.href;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast('Link copied — ready to share with friends!');
+            } catch (err) {
+                showToast('Could not copy automatically. Copy the URL from your browser.');
+            }
+            document.body.removeChild(tempInput);
+        });
+
+        // Initialize on Window Load
+        window.onload = function () {
+            resizeCanvas();
+            createSnowflakes();
+            drawSnow();
+            updateFestiveStatus();
+            setInterval(updateFestiveStatus, 1000);
+        };
+    </script>
+</body>
+</html>
