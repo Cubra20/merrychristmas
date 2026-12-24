@@ -1,0 +1,111 @@
+/* Base Theme & Radial Warm Ambient Glows */
+        body {
+            background-color: #0E1F1A;
+            color: #F9F5EE;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 18% 12%, rgba(212, 175, 114, 0.10) 0%, transparent 42%),
+                radial-gradient(circle at 82% 38%, rgba(249, 245, 238, 0.05) 0%, transparent 45%),
+                radial-gradient(circle at 50% 85%, rgba(212, 175, 114, 0.08) 0%, transparent 50%);
+            background-attachment: fixed;
+        }
+
+        /* Frosted Glass Surface */
+        .glass-card {
+            background: rgba(249, 245, 238, 0.035);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(212, 175, 114, 0.22);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(212, 175, 114, 0.42);
+        }
+
+        /* Fluid Editorial Typography */
+        .hero-title {
+            font-size: clamp(2.6rem, 7vw, 5.25rem);
+            line-height: 1.08;
+            letter-spacing: -0.02em;
+        }
+
+        .section-title {
+            font-size: clamp(1.9rem, 4.2vw, 3rem);
+            line-height: 1.15;
+        }
+
+        /* Snowfall Canvas Layer */
+        #snow-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Interactive Letter Envelope Reveal */
+        .envelope-content {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transform: translateY(-8px);
+            transition: max-height 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                        opacity 0.65s ease,
+                        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .envelope-wrapper.open .envelope-content {
+            max-height: 900px;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .envelope-wrapper.open .wax-seal {
+            transform: scale(0.92) rotate(-6deg);
+            opacity: 0.85;
+        }
+
+        /* 3D Flip Cards for "Three Little Gifts" */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+
+        .flip-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+            transform-style: preserve-3d;
+        }
+
+        .gift-card.flipped .flip-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-front, .flip-back {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+
+        .flip-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Wish Quote Fade Transition */
+        .wish-text {
+            transition: opacity 0.38s ease, transform 0.38s ease;
+        }
+
+        .wish-fade-out {
+            opacity: 0;
+            transform: translateY(6px);
+        }
+
+        /* Toast Notification */
+        #toast {
+            transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
